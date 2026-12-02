@@ -26,7 +26,8 @@ the connector decodes the snapshot into a `water_heater/1` appliance:
   - `element_no_power` (family `not_heating`, severity problem): the element has been switched on for over 3 minutes, the heater draws under 1 kW and the upper tank isn't rising.
 
 It is a connector, not an app. It has no pages, needs no network of its own and only
-holds the `appliances.report` permission.
+holds the `appliances.report` permission. It runs headless (`headless=True`,
+bdh-sdk 0.61+): the SDK serves it without Django, in about 35 MB.
 
 ## Install
 
@@ -41,7 +42,7 @@ This connector is on the hub's **beta** channel in the
 To develop locally:
 
 ```
-pip install -e .   # needs bdh-sdk >= 0.58
+pip install -e .   # needs bdh-sdk >= 0.61.0b1 (headless)
 python -m unittest rheem_hpwh.tests
 ```
 
