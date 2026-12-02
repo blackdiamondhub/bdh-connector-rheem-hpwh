@@ -13,5 +13,5 @@ spec = PluginSpec(
     permissions=("appliances.report",),
     lifecycle="always",
     network="none",
-    memory_mb=64,
+    memory_mb=96,
 )
