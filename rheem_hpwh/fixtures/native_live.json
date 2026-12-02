@@ -1,0 +1,129 @@
+{
+ "source": "esphome",
+ "note": "Live ESPHome native API dump of the Sun Peaks esphome-econet board (CPROPH80 T2 RH375-SO, WH-HPW5-H6-01-04); temperatures in °F.",
+ "states": {
+  "microcontroller_connected": {
+   "state": true,
+   "attributes": {}
+  },
+  "compressor": {
+   "state": false,
+   "attributes": {}
+  },
+  "water_heater": {
+   "state": "auto",
+   "attributes": {
+    "current_temperature": 39.91705,
+    "target_temperature": 55.0
+   }
+  },
+  "vacation": {
+   "state": "Off",
+   "attributes": {}
+  },
+  "lower_tank_temperature": {
+   "state": 80.73210144042969,
+   "attributes": {
+    "unit_of_measurement": "°F"
+   }
+  },
+  "upper_tank_temperature": {
+   "state": 103.8506851196289,
+   "attributes": {
+    "unit_of_measurement": "°F"
+   }
+  },
+  "power": {
+   "state": 83.97544860839844,
+   "attributes": {
+    "unit_of_measurement": "W"
+   }
+  },
+  "lower_heating_element_runtime": {
+   "state": 0.0027777778450399637,
+   "attributes": {
+    "unit_of_measurement": "h"
+   }
+  },
+  "upper_heating_element_runtime": {
+   "state": 39.57846450805664,
+   "attributes": {
+    "unit_of_measurement": "h"
+   }
+  },
+  "hot_water": {
+   "state": 20.0,
+   "attributes": {
+    "unit_of_measurement": "%"
+   }
+  },
+  "ambient_temperature": {
+   "state": 71.79230499267578,
+   "attributes": {
+    "unit_of_measurement": "°F"
+   }
+  },
+  "evaporator_temperature": {
+   "state": 71.05572509765625,
+   "attributes": {
+    "unit_of_measurement": "°F"
+   }
+  },
+  "suction_temperature": {
+   "state": 71.2760009765625,
+   "attributes": {
+    "unit_of_measurement": "°F"
+   }
+  },
+  "discharge_temperature": {
+   "state": 73.8037338256836,
+   "attributes": {
+    "unit_of_measurement": "°F"
+   }
+  },
+  "compressor_runtime": {
+   "state": 1487.0933837890625,
+   "attributes": {
+    "unit_of_measurement": "h"
+   }
+  },
+  "energy": {
+   "state": 2160.88037109375,
+   "attributes": {
+    "unit_of_measurement": "kWh"
+   }
+  },
+  "alarm_1": {
+   "state": "S131 Clean Filter Reminder",
+   "attributes": {}
+  },
+  "alarm_2": {
+   "state": "",
+   "attributes": {}
+  },
+  "alarm_3": {
+   "state": "",
+   "attributes": {}
+  },
+  "alarm_4": {
+   "state": "",
+   "attributes": {}
+  },
+  "alarm_history_1": {
+   "state": "02:18:30 11/29/26 T132 Water Heater difficulty satisfying demand.",
+   "attributes": {}
+  },
+  "alarm_history_2": {
+   "state": "01:47:23 11/28/26 T132 Water Heater difficulty satisfying demand.",
+   "attributes": {}
+  },
+  "heating_element_state": {
+   "state": "Off",
+   "attributes": {}
+  },
+  "mode": {
+   "state": "Off: Disabled",
+   "attributes": {}
+  }
+ }
+}

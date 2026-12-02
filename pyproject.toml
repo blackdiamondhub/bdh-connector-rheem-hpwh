@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bdh-connector-rheem-hpwh"
+version = "0.1.0b1"
+description = "Black Diamond Hub connector: the Rheem ProTerra heat pump water heater read through an esphome-econet board"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "bdh-sdk>=0.58,<1",
+]
+
+[project.urls]
+Source = "https://github.com/blackdiamondhub/bdh-connector-rheem-hpwh"
+
+[project.entry-points."blackdiamondhub.plugins"]
+rheem_hpwh = "rheem_hpwh.plugin:spec"
+
+[tool.setuptools.packages.find]
+include = ["rheem_hpwh", "rheem_hpwh.*"]
+
+[tool.setuptools.package-data]
+rheem_hpwh = ["fixtures/*.json"]
