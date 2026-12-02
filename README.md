@@ -81,9 +81,18 @@ the `sensor` domain. Their ESPHome object id is the same `match`.
 | upper_heating_element_runtime | sensor | upper_heating_element_runtime (h) | | 3600 s |
 | lower_heating_element_runtime | sensor | lower_heating_element_runtime (h) | | 3600 s |
 | vacation | select | vacation | | 3600 s |
+| model_number | sensor (text) | model_number | | 3600 s |
+| serial_number | sensor (text) | serial_number | | 3600 s |
+| software_version_number | sensor (text) | software_version_number | | 3600 s |
+| unit_type | sensor (text) | unit_type | | 3600 s |
 
 The climate entity has no name on the board, so it is `climate.econet_hpwh` in Home
 Assistant (object id `water_heater` natively).
+
+**Identity.** The mapping names the brand (Rheem). Each decode passes the heater's model
+(`model_number`), serial (`serial_number`), firmware (`software_version_number`) and size
+(`unit_type`, e.g. "80 Gallon") through as reported, trimmed; a missing or unknown one is left
+out. The hub shows them to staff on the appliance's Details page.
 
 **Units.** The native API reports temperatures in °F and Home Assistant reports them
 in °C. Each reading is converted to °C using its `unit_of_measurement` (°F, °C or K).

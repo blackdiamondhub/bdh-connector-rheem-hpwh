@@ -102,7 +102,18 @@ ROLES = {
     "upper_heating_element_runtime": _role("sensor", "upper_heating_element_runtime"),
     "lower_heating_element_runtime": _role("sensor", "lower_heating_element_runtime"),
     "vacation": _role("select", "vacation", help="'Off' or 'Permanent'."),
+    # What the heater says it is (text sensors), for the hub's Details page.
+    "model_number": _role("sensor", "model_number", help="Text sensor: the heater's model, e.g. 'CPROPH80 T2 RH375-SO'."),
+    "serial_number": _role("sensor", "serial_number", help="Text sensor: the heater's serial number."),
+    "software_version_number": _role("sensor", "software_version_number",
+                                     help="Text sensor: the heater's firmware, e.g. 'WH-HPW5-H6-01-04'."),
+    "unit_type": _role("sensor", "unit_type", help="Text sensor: the tank size, e.g. '80 Gallon'."),
 }
+
+#: identity field -> role, passed through as the heater reports it.
+IDENTITY_ROLES = {"model": "model_number", "serial": "serial_number", "firmware": "software_version_number",
+                  "size": "unit_type"}
+BRAND = "Rheem"
 
 _TEMPS = ("upper_tank_temperature", "lower_tank_temperature", "ambient_temperature",
           "evaporator_temperature", "suction_temperature", "discharge_temperature", "power")
@@ -116,7 +127,7 @@ FRESHNESS = {
 
 def mapping():
     return ap.MappingSpec("esphome", ESPHOME_MODEL, roles=dict(ROLES), freshness=dict(FRESHNESS),
-                          default_freshness=3600)
+                          default_freshness=3600, identity={"brand": BRAND})
 
 
 # -- reading role states --------------------------------------------------------------------------
@@ -396,7 +407,9 @@ def _decode(state, snapshot):
         signals.append(ap.Signal("element_no_power", ap.NOT_HEATING, ap.PROBLEM, False, ""))
     _draw_check(state, upper, lower, now, events, common)
 
-    return ap.Decoded(values=values, events=tuple(events), signals=tuple(signals)).check(TYPE)
+    identity = {field: text for field, role in IDENTITY_ROLES.items() if (text := _text(snapshot, role))}
+    return ap.Decoded(values=values, events=tuple(events), signals=tuple(signals),
+                      identity=identity).check(TYPE)
 
 
 def _round(value, digits=2):
