@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bdh-connector-rheem-hpwh"
-version = "0.1.0b1"
+version = "0.1.0b2"
 description = "Black Diamond Hub connector: the Rheem ProTerra heat pump water heater read through an esphome-econet board"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
-    "bdh-sdk>=0.58,<1",
+    "bdh-sdk>=0.60,<1",
 ]
 
 [project.urls]

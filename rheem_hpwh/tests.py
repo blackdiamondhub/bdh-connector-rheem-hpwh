@@ -132,6 +132,20 @@ class MappingTests(unittest.TestCase):
         self.assertEqual(spec.appliance_types, ("water_heater/1",))
         self.assertIn("appliances.report", spec.permissions)
 
+    def test_identity_is_optional_and_passed_through_as_reported(self):
+        spec = connector.mapping()
+        self.assertEqual(spec.identity, {"brand": "Rheem"})
+        self.assertFalse({"model_number", "serial_number", "software_version_number", "unit_type"}
+                         & {r for r, role in spec.roles.items() if role.required})
+        connector.reset()
+        self.addCleanup(connector.reset)
+        d = _decode(ha_states(model_number=" CPROPH80 T2 RH375-SO ", serial_number="unknown",
+                              software_version_number="WH-HPW5-H6-01-04", unit_type="80 Gallon"))
+        self.assertEqual(d.identity, {"model": "CPROPH80 T2 RH375-SO", "firmware": "WH-HPW5-H6-01-04",
+                                      "size": "80 Gallon"})
+        self.assertEqual(ap.Decoded.from_dict(d.to_dict()).identity, d.identity)
+        self.assertEqual(_decode(ha_states()).identity, {})
+
 
 class NativeTests(Base):
     def test_live_native_dump_in_fahrenheit(self):
